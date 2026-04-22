@@ -1,0 +1,186 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { seo } from '../data/seo';
+import { services, securityFeatures } from '../data/company';
+---
+
+<Layout seo={seo.raktarbeles}>
+
+  <!-- Hero -->
+  <section class="bg-[#1d1d1d] py-20 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-2 text-[#d00707] text-sm font-semibold mb-4">
+        <a href="/" class="text-gray-400 hover:text-[#d00707]">Főoldal</a>
+        <span class="text-gray-600">/</span>
+        <span>Raktárbérlés</span>
+      </div>
+      <div class="max-w-3xl">
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-white mb-5">
+          <span class="text-[#d00707]">Raktárbérlés</span><br />rugalmas feltételekkel
+        </h1>
+        <p class="text-gray-300 text-lg leading-relaxed mb-8">
+          Önálló raktárhelyiség bérlete kis és nagy alapterületen. Biztonságos, könnyen megközelíthető, személyre szabott – Budapesten, Kőbányán.
+        </p>
+        <a href="/kapcsolat" class="inline-flex items-center gap-2 bg-[#d00707] text-white font-bold text-base px-8 py-4 rounded-xl hover:bg-[#a00505] transition-colors">
+          Ingyenes ajánlatkérés
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mikor merül fel az igény -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <span class="text-[#d00707] text-sm font-semibold uppercase tracking-wider">Mikor van szükség rá?</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-[#1d1d1d] mb-5">Amikor a raktárbérlés igénye felmerül</h2>
+          <p class="text-gray-600 leading-relaxed mb-4">
+            A raktárbérlés döntő fontosságú lehet számos élethelyzetben és vállalkozási szükségletben. Szükségessé válhat <strong>költözés</strong>, otthoni vagy irodai felújítás, szezonális tárgyak tárolása, vagy akár egy vállalkozás átmeneti és hosszú távú tárolási igénye esetén.
+          </p>
+          <p class="text-gray-600 leading-relaxed mb-4">
+            Szolgáltatásaink tökéletes megoldást nyújtanak azok számára, akik megbízható, biztonságos és rugalmas tárolási lehetőségeket keresnek. A raktárbérlés nem csupán a tárgyak elhelyezéséről szól; ez egy átfogó szolgáltatás, amely magában foglalja a tárolt tárgyak védelmét, megőrzését és bármikori hozzáférhetőségét.
+          </p>
+          <p class="text-gray-600 leading-relaxed">
+            A mi olvasatunkban ez nemcsak egy szolgáltatás, hanem <strong>egy megoldás</strong>, amely segít a mindennapi élet és üzleti kihívások kezelésében.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 gap-4">
+          {[
+            { icon: `<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>`, title: 'Költözés és felújítás', desc: 'Ideiglenes tárolás a lakás- vagy irodaátalakítás idejére.' },
+            { icon: `<rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>`, title: 'Vállalkozói igények', desc: 'Átmeneti készlet, irattár, egyéb üzleti tárolási szükségletek.' },
+            { icon: `<path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>`, title: 'Szezonális tárolás', desc: 'Gumik, sportszerek, dekorációk évszak szerint.' },
+            { icon: `<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>`, title: 'Hosszú távú megoldás', desc: 'Stabil, megbízható raktárbérlet hónapoktól évekig.' },
+          ].map(item => (
+            <div class="flex items-start gap-5 bg-[#f3f3f3] rounded-xl p-5">
+              <div class="w-10 h-10 bg-[#d00707]/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#d00707" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" set:html={item.icon} />
+              </div>
+              <div>
+                <h3 class="font-semibold text-[#1d1d1d] text-sm mb-0.5">{item.title}</h3>
+                <p class="text-gray-500 text-sm">{item.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Előnyök -->
+  <section class="py-20 bg-[#f3f3f3]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <span class="text-[#d00707] text-sm font-semibold uppercase tracking-wider">Miért minket?</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-[#1d1d1d]">A ZEDStore raktárbérlés előnyei</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {[
+          {
+            icon: `<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>`,
+            title: 'Biztonság és védelem',
+            desc: 'Éjjel-nappali őrzés, infrasorompó, kamera, tűzvédelem – teljes biztonság.',
+          },
+          {
+            icon: `<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>`,
+            title: 'Rugalmas alapterület',
+            desc: 'Kis alapterülettől az 1000+ m² felettiekig, bővíthető és csökkenthető.',
+          },
+          {
+            icon: `<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>`,
+            title: 'Könnyű hozzáférés',
+            desc: 'Nyitvatartási időn belül bármikor hozzáférsz a tárolt tárgyakhoz.',
+          },
+          {
+            icon: `<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>`,
+            title: 'Teljeskörű szolgáltatás',
+            desc: 'Csomagolás, szállítás, elhelyezés – mindent egy kézből intézünk.',
+          },
+        ].map(card => (
+          <div class="bg-white rounded-2xl p-8 shadow-sm">
+            <div class="w-12 h-12 bg-[#d00707]/10 rounded-2xl flex items-center justify-center mb-5">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#d00707" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" set:html={card.icon} />
+            </div>
+            <h3 class="font-bold text-[#1d1d1d] text-base mb-2">{card.title}</h3>
+            <p class="text-gray-500 text-sm leading-relaxed">{card.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Biztonság részletek -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <span class="text-[#d00707] text-sm font-semibold uppercase tracking-wider">Raktárunk</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-[#1d1d1d] mb-4">Szolgáltatásunk jellemzői</h2>
+          <p class="text-gray-600 leading-relaxed mb-8">
+            Raktáraink földszinten helyezkednek el, magas belvilágú, tégla építésű épületekben. A legmagasabb biztonsági szintet garantáljuk az alábbi rendszerekkel:
+          </p>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {securityFeatures.map(feature => (
+              <li class="flex items-center gap-3">
+                <div class="w-5 h-5 bg-[#97cc34]/20 rounded-full flex items-center justify-center flex-shrink-0">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#97cc34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3 h-3">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                </div>
+                <span class="text-[#1d1d1d] text-sm">{feature}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="bg-[#1d1d1d] rounded-3xl p-10 text-white">
+          <h3 class="text-2xl font-bold mb-2">Hogyan működik nálunk?</h3>
+          <p class="text-gray-400 text-sm mb-8 leading-relaxed">A raktárbérlés folyamata nálunk az ügyfelek igényeire szabott – egyszerű és átlátható.</p>
+          <ol class="space-y-6">
+            {[
+              { n: '1', title: 'Egyeztetés', desc: 'Felvesszük a kapcsolatot és megbeszéljük a tárolási szükségleteket.' },
+              { n: '2', title: 'Raktárhelyiség kiválasztása', desc: 'A tárolandó tárgyak típusa és mérete alapján megtaláljuk a legmegfelelőbb helyet.' },
+              { n: '3', title: 'Szerződés', desc: 'A tárolási díj a ténylegesen elfoglalt hely alapján kerül kiszámításra.' },
+              { n: '4', title: 'Azonnali kezdés', desc: 'Bármikor hozzáférhetsz a bérelt területhez a nyitvatartási idő alatt.' },
+            ].map(step => (
+              <li class="flex items-start gap-4">
+                <div class="w-7 h-7 bg-[#d00707] rounded-lg flex items-center justify-center flex-shrink-0 text-white text-xs font-bold">{step.n}</div>
+                <div>
+                  <h4 class="font-semibold text-white text-sm">{step.title}</h4>
+                  <p class="text-gray-400 text-sm mt-0.5">{step.desc}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <a href="/kapcsolat" class="mt-8 block text-center bg-[#d00707] text-white font-bold py-4 rounded-xl hover:bg-[#a00505] transition-colors">
+            Kérj ajánlatot most
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Széles szolgáltatások -->
+  <section class="py-20 bg-[#f3f3f3]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="text-[#d00707] text-sm font-semibold uppercase tracking-wider">Széleskörű lehetőségek</span>
+        <h2 class="mt-2 text-3xl font-bold text-[#1d1d1d]">Minden tárolási igényre van megoldásunk</h2>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+        {services.map(service => (
+          <div class="bg-white rounded-xl px-4 py-4 flex items-center gap-3 shadow-sm">
+            <div class="w-2 h-2 bg-[#d00707] rounded-full flex-shrink-0"></div>
+            <span class="text-sm text-[#1d1d1d] font-medium">{service}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner title="Kész az első lépésre?" subtitle="Kérj ajánlatot és egyeztetünk a számodra legjobb raktárbérlési megoldásról!" />
+
+</Layout>

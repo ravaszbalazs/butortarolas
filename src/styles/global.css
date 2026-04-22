@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --color-red: #d00707;
+  --color-black: #1d1d1d;
+  --color-white: #ffffff;
+  --color-gray: #f3f3f3;
+  --color-green: #97cc34;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    color: #1d1d1d;
+    background: #ffffff;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    color: #d00707;
+  }
+  a {
+    color: #d00707;
+  }
+}

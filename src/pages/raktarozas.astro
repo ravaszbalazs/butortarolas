@@ -1,0 +1,168 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { seo } from '../data/seo';
+import { services, securityFeatures, pricing } from '../data/company';
+---
+
+<Layout seo={seo.raktarozas}>
+
+  <!-- Hero -->
+  <section class="bg-[#f3f3f3] py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <div class="flex items-center gap-2 text-[#d00707] text-sm font-semibold mb-3">
+          <a href="/" class="hover:underline">Főoldal</a>
+          <span class="text-gray-400">/</span>
+          <span>Raktározás</span>
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-[#1d1d1d] mb-5">
+          <span class="text-[#d00707]">Raktározás</span> és tárolás
+        </h1>
+        <p class="text-gray-600 text-lg leading-relaxed max-w-2xl">
+          Fedezd fel az általunk biztosított minden igényt kielégítő raktározási megoldásokat – legyen az bútor, irat, gumi vagy speciális tárgy.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Miért fontos -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-start">
+        <div>
+          <span class="text-[#d00707] text-sm font-semibold uppercase tracking-wider">Raktározás</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-[#1d1d1d] mb-6">Miért fontos igény a raktározás?</h2>
+          <p class="text-gray-600 leading-relaxed mb-4">
+            A raktározás elengedhetetlen része lehet mindennapjainknak különböző élethelyzetekben. Tisztában vagyunk azzal, hogy ügyfeleink számos okból kényszerülhetnek tárolási megoldások után nézni.
+          </p>
+          <p class="text-gray-600 leading-relaxed mb-4">
+            Legyen szó <strong>költözésről</strong>, otthoni vagy irodai felújításról, szezonális tárgyak tárolásáról, vagy akár egy vállalkozás átmeneti raktározási szükségleteiről – célunk, hogy megoldást nyújtsunk és megkönnyítsük az életet ezekben az időszakokban.
+          </p>
+          <p class="text-gray-600 leading-relaxed mb-8">
+            Mottónk: <strong>Biztonság és nyugalom.</strong> Raktározási szolgáltatásaink középpontjában a biztonság, a személyre szabott megközelítés és ügyfeleink nyugalma áll.
+          </p>
+          <a href="/kapcsolat" class="inline-flex items-center gap-2 bg-[#d00707] text-white font-semibold px-6 py-3 rounded-xl hover:bg-[#a00505] transition-colors">
+            Kérj ajánlatot
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+        <div class="space-y-4">
+          {[
+            { title: 'Bútortárolás', desc: 'Otthoni felújítás vagy költözés esetén ideiglenes helyet biztosítunk a bútoroknak.' },
+            { title: 'Iratok tárolása', desc: 'Vállalkozások számára fontos dokumentumok biztonságos, könnyen hozzáférhető tárolása.' },
+            { title: 'Gumi és kerék tárolás', desc: 'Szezonális abroncscsere – a nem használt kerekek számára ideális megoldás.' },
+            { title: 'Kerékpár és sportszer', desc: 'Értékes sporteszközök évszakonkénti vagy hosszabb távú, szakszerű tárolása.' },
+            { title: 'Átmeneti készlet raktározás', desc: 'Vállalkozásoknak, amikor a készlet átmenetileg megnő, vagy új termékek érkeznek.' },
+            { title: 'Raklapos tárolás', desc: 'Nagyobb mennyiségű áru ideiglenes vagy hosszabb távú, raklapos elhelyezése.' },
+          ].map(item => (
+            <div class="flex items-start gap-4 bg-[#f3f3f3] rounded-xl p-5">
+              <div class="w-2 h-2 bg-[#d00707] rounded-full flex-shrink-0 mt-2"></div>
+              <div>
+                <h3 class="font-semibold text-[#1d1d1d] text-sm mb-0.5">{item.title}</h3>
+                <p class="text-gray-500 text-sm">{item.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Folyamat -->
+  <section class="py-20 bg-[#f3f3f3]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <span class="text-[#d00707] text-sm font-semibold uppercase tracking-wider">Hogyan működik</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-[#1d1d1d]">A raktározás folyamata</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {[
+          { step: '01', title: 'Egyeztetés', desc: 'Telefonon egyeztetünk az igényeidről, az időpontról és a szükséges területről.' },
+          { step: '02', title: 'Szállítás', desc: 'A megbeszélt időpontban megérkezik a teherautó munkatársainkkal.' },
+          { step: '03', title: 'Betárolás', desc: 'Minden tárgyról leltárlistát készítünk, becsomagolunk és letakarunk.' },
+          { step: '04', title: 'Tárolás & hozzáférés', desc: 'Bármikor hozzáférhetsz a holmidhoz – munkatársaink segítenek a biztonságos megbontásban.' },
+        ].map(item => (
+          <div class="bg-white rounded-2xl p-7 relative overflow-hidden">
+            <div class="text-6xl font-extrabold text-[#d00707]/10 absolute top-3 right-5 leading-none select-none">{item.step}</div>
+            <div class="relative">
+              <div class="text-[#d00707] font-bold text-sm mb-2">{item.step}</div>
+              <h3 class="font-bold text-[#1d1d1d] text-lg mb-2">{item.title}</h3>
+              <p class="text-gray-600 text-sm leading-relaxed">{item.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Árak -->
+  <section class="py-20 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <span class="text-[#d00707] text-sm font-semibold uppercase tracking-wider">Árak</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-[#1d1d1d]">Havi raktározási díjak</h2>
+        <p class="mt-4 text-gray-600">A ténylegesen elfoglalt hely alapján számolunk – csak annyit fizetsz, amennyi kell.</p>
+      </div>
+      <div class="grid sm:grid-cols-3 gap-6 mb-10">
+        {pricing.monthly.map((item, i) => (
+          <div class={`rounded-2xl p-8 text-center ${i === 1 ? 'bg-[#d00707] text-white shadow-xl shadow-red-200' : 'bg-[#f3f3f3] text-[#1d1d1d]'}`}>
+            <div class={`text-sm font-semibold mb-2 ${i === 1 ? 'text-white/80' : 'text-gray-500'}`}>{item.range}</div>
+            <div class={`text-3xl font-extrabold mb-1 ${i === 1 ? 'text-white' : 'text-[#d00707]'}`}>{item.price.split('/')[0]}</div>
+            <div class={`text-xs ${i === 1 ? 'text-white/70' : 'text-gray-400'}`}>/m²/hónap</div>
+          </div>
+        ))}
+      </div>
+      <div class="grid sm:grid-cols-2 gap-6 mb-8">
+        <div class="bg-[#f3f3f3] rounded-2xl p-6 flex justify-between items-center">
+          <span class="font-semibold text-[#1d1d1d]">Heti díj</span>
+          <span class="text-[#d00707] font-bold">{pricing.weekly}</span>
+        </div>
+        <div class="bg-[#f3f3f3] rounded-2xl p-6 flex justify-between items-center">
+          <span class="font-semibold text-[#1d1d1d]">Napi díj</span>
+          <span class="text-[#d00707] font-bold">{pricing.daily}</span>
+        </div>
+      </div>
+      <div class="bg-[#1d1d1d] rounded-2xl p-8 mb-6">
+        <h3 class="text-white font-bold text-lg mb-4">Határozott időtartam kedvezmény</h3>
+        <div class="grid grid-cols-3 gap-4">
+          {pricing.discounts.map(d => (
+            <div class="text-center">
+              <div class="text-2xl font-extrabold text-[#97cc34]">{d.discount}</div>
+              <div class="text-gray-400 text-sm">{d.period} bérlés esetén</div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <p class="text-center text-gray-400 text-xs mb-8">{pricing.vatNote}</p>
+      <div class="text-center">
+        <a href="/kapcsolat" class="inline-flex items-center gap-2 bg-[#d00707] text-white font-bold px-8 py-4 rounded-xl hover:bg-[#a00505] transition-colors text-base">
+          Kérj személyre szabott ajánlatot
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Összes szolgáltatás -->
+  <section class="py-20 bg-[#f3f3f3]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="text-[#d00707] text-sm font-semibold uppercase tracking-wider">Teljes lista</span>
+        <h2 class="mt-2 text-3xl font-bold text-[#1d1d1d]">Minden tárolási területen segítünk</h2>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+        {services.map(service => (
+          <div class="bg-white rounded-xl px-4 py-4 flex items-center gap-3 shadow-sm">
+            <div class="w-2 h-2 bg-[#97cc34] rounded-full flex-shrink-0"></div>
+            <span class="text-sm text-[#1d1d1d] font-medium">{service}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner title="Kész a tárolandó listád?" subtitle="Hívj fel most és megbeszéljük a részleteket – gyors, egyszerű, személyre szabott!" />
+
+</Layout>
