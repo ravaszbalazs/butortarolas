@@ -1,0 +1,73 @@
+---
+import '../styles/global.css';
+import type { SeoData } from '../data/seo';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  seo: SeoData;
+}
+
+const { seo } = Astro.props;
+const schemaJson = seo.schema ? JSON.stringify(seo.schema) : null;
+---
+
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- Primary SEO -->
+    <title>{seo.title}</title>
+    <meta name="description" content={seo.description} />
+    <meta name="keywords" content={seo.keywords} />
+    {seo.canonicalUrl && <link rel="canonical" href={seo.canonicalUrl} />}
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={seo.ogType || 'website'} />
+    <meta property="og:title" content={seo.title} />
+    <meta property="og:description" content={seo.description} />
+    <meta property="og:url" content={seo.ogUrl} />
+    <meta property="og:image" content={seo.ogImage} />
+    <meta property="og:locale" content="hu_HU" />
+    <meta property="og:site_name" content="Bútortárolás Budapest – ZEDStore" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={seo.title} />
+    <meta name="twitter:description" content={seo.description} />
+    <meta name="twitter:image" content={seo.ogImage} />
+
+    <!-- GEO -->
+    <meta name="geo.region" content="HU-BU" />
+    <meta name="geo.placename" content="Budapest" />
+    <meta name="geo.position" content="47.4925;19.1428" />
+    <meta name="ICBM" content="47.4925, 19.1428" />
+
+    <!-- AEO / Answer Engine Optimization -->
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="author" content="ZEDStore Kft." />
+    <meta name="rating" content="general" />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Structured Data -->
+    {schemaJson && <script type="application/ld+json" set:html={schemaJson} />}
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <Header />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

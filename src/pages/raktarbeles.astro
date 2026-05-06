@@ -1,8 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import CtaBanner from '../components/CtaBanner.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
 import { seo } from '../data/seo';
 import { services, securityFeatures } from '../data/company';
+import { getFaqSectionsBySlugs } from '../data/faq';
+
+const faqSections = getFaqSectionsBySlugs(['raktar-berbeadas', 'iroda-berbeadas']);
 ---
 
 <Layout seo={seo.raktarbeles}>
@@ -180,6 +184,12 @@ import { services, securityFeatures } from '../data/company';
       </div>
     </div>
   </section>
+
+  <FaqAccordion
+    sections={faqSections}
+    heading="Leggyakoribb kérdések a raktár- és irodabérlésről"
+    subheading="Minden, amit a bérlési feltételekről, hozzáférésről és az együttműködés menetéről tudni érdemes."
+  />
 
   <CtaBanner title="Kész az első lépésre?" subtitle="Kérj ajánlatot és egyeztetünk a számodra legjobb raktárbérlési megoldásról!" />
 

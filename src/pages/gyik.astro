@@ -1,0 +1,206 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { seo } from '../data/seo';
+import { faqSections } from '../data/faq';
+import { company } from '../data/company';
+---
+
+<Layout seo={seo.gyik}>
+
+  <!-- Hero -->
+  <section class="bg-[#1d1d1d] py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-2 text-sm font-semibold mb-6">
+        <a href="/" class="text-gray-400 hover:text-[#d00707] transition-colors">Főoldal</a>
+        <span class="text-gray-600">/</span>
+        <span class="text-[#d00707]">Gyakori kérdések</span>
+      </div>
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 bg-[#d00707]/20 text-[#d00707] border border-[#d00707]/30 text-xs font-semibold px-3 py-1.5 rounded-full mb-6 uppercase tracking-wider">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5">
+            <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          GYIK – Minden választ megtalálsz
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-white mb-4">
+          Gyakori <span class="text-[#d00707]">kérdések</span>
+        </h1>
+        <p class="text-gray-300 text-lg leading-relaxed mb-8">
+          Összegyűjtöttük a leggyakrabban felmerülő kérdéseket minden tárolási szolgáltatásunkhoz. Ha nem találod a választ, hívj minket!
+        </p>
+        <a
+          href={`tel:${company.phonePrimary}`}
+          class="inline-flex items-center gap-2 bg-[#d00707] text-white font-semibold px-6 py-3 rounded-xl hover:bg-[#a00505] transition-colors"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          {company.phone}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category jump nav -->
+  <section class="bg-white border-b border-gray-100 sticky top-14 lg:top-16 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex gap-1 overflow-x-auto py-3 scrollbar-none">
+        {faqSections.map(section => (
+          <a
+            href={`#${section.slug}`}
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-500 hover:bg-[#f3f3f3] hover:text-[#d00707] transition-colors whitespace-nowrap shrink-0"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5" set:html={section.icon} />
+            {section.title}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Sections -->
+  <section class="py-16 lg:py-20 bg-[#f3f3f3]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-4 gap-10">
+
+        <!-- Left sidebar: section list (desktop) -->
+        <aside class="hidden lg:block">
+          <div class="sticky top-36 bg-white rounded-2xl p-5 shadow-sm">
+            <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">Témakörök</p>
+            <nav class="space-y-1">
+              {faqSections.map(section => (
+                <a
+                  href={`#${section.slug}`}
+                  class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-gray-600 hover:bg-[#f3f3f3] hover:text-[#d00707] transition-colors group"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#d00707" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 shrink-0 opacity-50 group-hover:opacity-100 transition-opacity" set:html={section.icon} />
+                  <span class="leading-tight">{section.title}</span>
+                </a>
+              ))}
+            </nav>
+            <div class="mt-6 pt-5 border-t border-gray-100">
+              <p class="text-xs text-gray-400 mb-3">Nem találtad a választ?</p>
+              <a href="/kapcsolat" class="block w-full text-center bg-[#d00707] text-white text-sm font-semibold py-2.5 rounded-xl hover:bg-[#a00505] transition-colors">
+                Írj nekünk
+              </a>
+              <a href={`tel:${company.phonePrimary}`} class="mt-2 block w-full text-center border border-gray-200 text-gray-600 text-sm font-medium py-2.5 rounded-xl hover:border-[#d00707] hover:text-[#d00707] transition-colors">
+                {company.phone}
+              </a>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right: FAQ accordion sections -->
+        <div class="lg:col-span-3 space-y-10">
+          {faqSections.map(section => (
+            <div id={section.slug} class="scroll-mt-40">
+
+              <!-- Section header -->
+              <div class="flex items-center gap-3 mb-5">
+                <div class="w-10 h-10 rounded-xl bg-[#d00707]/10 flex items-center justify-center shrink-0">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#d00707" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" set:html={section.icon} />
+                </div>
+                <h2 class="text-xl font-bold text-[#1d1d1d]">{section.title}</h2>
+              </div>
+
+              <!-- Accordion items -->
+              <div class="space-y-2">
+                {section.items.map((item, i) => (
+                  <div class="faq-item bg-white rounded-2xl shadow-sm overflow-hidden">
+                    <button
+                      class="faq-btn w-full flex items-center justify-between gap-4 px-6 py-5 text-left"
+                      aria-expanded="false"
+                    >
+                      <span class="font-semibold text-[#1d1d1d] text-sm sm:text-base leading-snug">{item.question}</span>
+                      <svg class="faq-icon w-5 h-5 text-[#d00707] shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 12 15 18 9"/>
+                      </svg>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-5">
+                      <div class="border-t border-gray-100 pt-4">
+                        <p class="text-gray-600 text-sm leading-relaxed">{item.answer}</p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+
+          <!-- Bottom CTA -->
+          <div class="bg-[#1d1d1d] rounded-3xl p-8 sm:p-10">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6">
+              <div class="w-14 h-14 rounded-2xl bg-[#d00707]/20 flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#d00707" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7">
+                  <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+              </div>
+              <div class="flex-1">
+                <h3 class="text-white font-bold text-xl mb-1">Még mindig van kérdésed?</h3>
+                <p class="text-gray-400 text-sm">Hívj minket, vagy töltsd ki az ajánlatkérő űrlapot – 24 órán belül visszahívunk.</p>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+                <a href={`tel:${company.phonePrimary}`} class="inline-flex items-center justify-center gap-2 bg-[#d00707] text-white font-semibold px-5 py-2.5 rounded-xl hover:bg-[#a00505] transition-colors text-sm">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                  </svg>
+                  Hívj most
+                </a>
+                <a href="/kapcsolat" class="inline-flex items-center justify-center gap-2 border border-gray-600 text-gray-300 font-medium px-5 py-2.5 rounded-xl hover:border-gray-400 hover:text-white transition-colors text-sm">
+                  Ajánlatkérés
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+</style>
+
+<script>
+  document.querySelectorAll('.faq-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item') as HTMLElement;
+      const answer = item.querySelector('.faq-answer') as HTMLElement;
+      const icon = btn.querySelector('.faq-icon') as SVGElement;
+      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+
+      // Close all others in the same section
+      const section = item.closest('[id]');
+      if (section) {
+        section.querySelectorAll('.faq-item').forEach(other => {
+          if (other !== item) {
+            const otherAnswer = other.querySelector('.faq-answer') as HTMLElement;
+            const otherIcon = other.querySelector('.faq-icon') as SVGElement;
+            const otherBtn = other.querySelector('.faq-btn') as HTMLElement;
+            otherAnswer?.classList.add('hidden');
+            otherIcon?.classList.remove('rotate-180');
+            otherBtn?.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      if (isOpen) {
+        answer.classList.add('hidden');
+        icon.classList.remove('rotate-180');
+        btn.setAttribute('aria-expanded', 'false');
+      } else {
+        answer.classList.remove('hidden');
+        icon.classList.add('rotate-180');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+</script>

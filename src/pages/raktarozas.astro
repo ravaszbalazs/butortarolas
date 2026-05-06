@@ -1,8 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import CtaBanner from '../components/CtaBanner.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
 import { seo } from '../data/seo';
 import { services, securityFeatures, pricing } from '../data/company';
+import { getFaqSectionsBySlugs } from '../data/faq';
+
+const faqSections = getFaqSectionsBySlugs(['butortarolas', 'irat-raktarozas', 'gumi-tarolas', 'irodai-eszkozok']);
 ---
 
 <Layout seo={seo.raktarozas}>
@@ -162,6 +166,12 @@ import { services, securityFeatures, pricing } from '../data/company';
       </div>
     </div>
   </section>
+
+  <FaqAccordion
+    sections={faqSections}
+    heading="Leggyakoribb kérdések a raktározásról"
+    subheading="Minden, amit a tárolási folyamatról, árakról és a szolgáltatásainkról tudni érdemes."
+  />
 
   <CtaBanner title="Kész a tárolandó listád?" subtitle="Hívj fel most és megbeszéljük a részleteket – gyors, egyszerű, személyre szabott!" />
 

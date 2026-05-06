@@ -1,0 +1,205 @@
+---
+import type { FaqSection } from '../data/faq';
+
+interface Props {
+  sections: FaqSection[];
+  heading?: string;
+  subheading?: string;
+  dark?: boolean;
+}
+
+const {
+  sections,
+  heading = 'Gyakori kérdések',
+  subheading = 'A leggyakrabban felmerülő kérdések és válaszaink.',
+  dark = false,
+} = Astro.props;
+
+const uid = Math.random().toString(36).slice(2, 8);
+---
+
+<section class={`py-16 lg:py-20 ${dark ? 'bg-[#1d1d1d]' : 'bg-[#f3f3f3]'}`}>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Heading -->
+    <div class="mb-10">
+      <div class="flex items-center gap-2 mb-3">
+        <div class="w-8 h-8 rounded-xl bg-[#d00707]/10 flex items-center justify-center">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#d00707" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
+            <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+        </div>
+        <span class={`text-sm font-semibold uppercase tracking-wider ${dark ? 'text-[#d00707]' : 'text-[#d00707]'}`}>Gyakori kérdések</span>
+      </div>
+      <h2 class={`text-2xl sm:text-3xl font-bold mb-2 ${dark ? 'text-white' : 'text-[#1d1d1d]'}`}>{heading}</h2>
+      <p class={`text-sm leading-relaxed max-w-2xl ${dark ? 'text-gray-400' : 'text-gray-500'}`}>{subheading}</p>
+    </div>
+
+    {sections.length === 1 ? (
+      <!-- Single section: flat accordion -->
+      <div class={`space-y-2 faq-group-${uid}`}>
+        {sections[0].items.map((item, i) => (
+          <div class={`faq-item-${uid} rounded-2xl overflow-hidden shadow-sm ${dark ? 'bg-white/5 border border-white/10' : 'bg-white'}`}>
+            <button
+              class={`faq-btn-${uid} w-full flex items-center justify-between gap-4 px-6 py-4 text-left`}
+              aria-expanded="false"
+            >
+              <span class={`font-semibold text-sm sm:text-base leading-snug ${dark ? 'text-white' : 'text-[#1d1d1d]'}`}>{item.question}</span>
+              <svg class={`faq-icon-${uid} w-5 h-5 text-[#d00707] shrink-0 transition-transform`} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+            <div class={`faq-answer-${uid} hidden px-6 pb-5`}>
+              <div class={`border-t pt-4 ${dark ? 'border-white/10' : 'border-gray-100'}`}>
+                <p class={`text-sm leading-relaxed ${dark ? 'text-gray-300' : 'text-gray-600'}`}>{item.answer}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    ) : (
+      <!-- Multiple sections: tabs + accordion -->
+      <div>
+        <!-- Section tab pills -->
+        <div class="flex gap-2 overflow-x-auto pb-4 mb-6 scrollbar-none-faq">
+          {sections.map((section, si) => (
+            <button
+              data-tab-btn={`${uid}-${si}`}
+              data-tab-group={uid}
+              class={`faq-tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 transition-colors border ${
+                si === 0
+                  ? 'bg-[#d00707] text-white border-[#d00707]'
+                  : dark
+                    ? 'bg-white/5 text-gray-400 border-white/10 hover:text-white'
+                    : 'bg-white text-gray-500 border-gray-200 hover:text-[#d00707]'
+              }`}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5" set:html={section.icon} />
+              {section.title}
+            </button>
+          ))}
+        </div>
+
+        <!-- Section panels -->
+        {sections.map((section, si) => (
+          <div
+            id={`faq-panel-${uid}-${si}`}
+            data-tab-panel={`${uid}-${si}`}
+            class={si === 0 ? 'block' : 'hidden'}
+          >
+            <div class={`space-y-2 faq-group-panel-${uid}-${si}`}>
+              {section.items.map((item) => (
+                <div class={`faq-panel-item-${uid}-${si} rounded-2xl overflow-hidden shadow-sm ${dark ? 'bg-white/5 border border-white/10' : 'bg-white'}`}>
+                  <button
+                    class={`faq-panel-btn-${uid}-${si} w-full flex items-center justify-between gap-4 px-6 py-4 text-left`}
+                    aria-expanded="false"
+                  >
+                    <span class={`font-semibold text-sm sm:text-base leading-snug ${dark ? 'text-white' : 'text-[#1d1d1d]'}`}>{item.question}</span>
+                    <svg class={`faq-panel-icon-${uid}-${si} w-5 h-5 text-[#d00707] shrink-0 transition-transform`} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                  </button>
+                  <div class={`faq-panel-answer-${uid}-${si} hidden px-6 pb-5`}>
+                    <div class={`border-t pt-4 ${dark ? 'border-white/10' : 'border-gray-100'}`}>
+                      <p class={`text-sm leading-relaxed ${dark ? 'text-gray-300' : 'text-gray-600'}`}>{item.answer}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    )}
+
+    <!-- Link to full GYIK page -->
+    <div class="mt-8 flex items-center justify-between">
+      <p class={`text-sm ${dark ? 'text-gray-400' : 'text-gray-500'}`}>Nem találtad, amit kerestél?</p>
+      <a href="/gyik" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#d00707] hover:underline">
+        Összes kérdés
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .scrollbar-none-faq {
+    scrollbar-width: none;
+  }
+  .scrollbar-none-faq::-webkit-scrollbar {
+    display: none;
+  }
+</style>
+
+<script define:vars={{ uid, sectionCount: sections.length }}>
+  // Tab switching (multi-section mode)
+  if (sectionCount > 1) {
+    document.querySelectorAll(`[data-tab-group="${uid}"]`).forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tabId = btn.getAttribute('data-tab-btn');
+        // Update tab styles
+        document.querySelectorAll(`[data-tab-group="${uid}"]`).forEach(b => {
+          b.classList.remove('bg-[#d00707]', 'text-white', 'border-[#d00707]');
+          b.classList.add('bg-white', 'text-gray-500', 'border-gray-200');
+        });
+        btn.classList.remove('bg-white', 'text-gray-500', 'border-gray-200');
+        btn.classList.add('bg-[#d00707]', 'text-white', 'border-[#d00707]');
+        // Show/hide panels
+        document.querySelectorAll(`[data-tab-panel]`).forEach(panel => {
+          const panelId = panel.getAttribute('data-tab-panel');
+          if (panelId && panelId.startsWith(uid + '-')) {
+            panel.classList.toggle('hidden', panelId !== tabId);
+            panel.classList.toggle('block', panelId === tabId);
+          }
+        });
+      });
+    });
+  }
+
+  // Accordion logic per section panel
+  function initAccordion(btnClass, answerClass, iconClass) {
+    document.querySelectorAll(`.${btnClass}`).forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const answer = item?.querySelector(`.${answerClass}`);
+        const icon = btn.querySelector(`.${iconClass}`);
+        const isOpen = btn.getAttribute('aria-expanded') === 'true';
+
+        // Close siblings
+        const container = item?.parentElement;
+        container?.querySelectorAll(`.${btnClass}`).forEach(other => {
+          if (other !== btn) {
+            const otherItem = other.parentElement;
+            const otherAnswer = otherItem?.querySelector(`.${answerClass}`);
+            const otherIcon = other.querySelector(`.${iconClass}`);
+            otherAnswer?.classList.add('hidden');
+            otherIcon?.classList.remove('rotate-180');
+            other.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        if (isOpen) {
+          answer?.classList.add('hidden');
+          icon?.classList.remove('rotate-180');
+          btn.setAttribute('aria-expanded', 'false');
+        } else {
+          answer?.classList.remove('hidden');
+          icon?.classList.add('rotate-180');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  }
+
+  if (sectionCount === 1) {
+    initAccordion(`faq-btn-${uid}`, `faq-answer-${uid}`, `faq-icon-${uid}`);
+  } else {
+    for (let i = 0; i < sectionCount; i++) {
+      initAccordion(`faq-panel-btn-${uid}-${i}`, `faq-panel-answer-${uid}-${i}`, `faq-panel-icon-${uid}-${i}`);
+    }
+  }
+</script>

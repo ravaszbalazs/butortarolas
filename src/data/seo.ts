@@ -111,6 +111,21 @@ export const seo: Record<string, SeoData> = {
       description: 'Biztonságos, modern raktár Budapesten Kőbányán éjjel-nappali őrzéssel.',
     },
   },
+  gyik: {
+    title: 'Gyakori kérdések | Raktározás, tárolás, bérbeadás – ZEDStore Budapest',
+    description: 'Minden fontos kérdés megválaszolva: bútortárolás, irat raktározás, gumi tárolás, raktárbérlés és más tárolási szolgáltatások részleteiről. ZEDStore Kft. Budapest.',
+    keywords: 'raktározás kérdések, bútortárolás FAQ, irat raktározás kérdések, raktárbérlés feltételek, ZEDStore GYIK',
+    ogUrl: 'https://butortarolas.hu/gyik',
+    ogImage: 'https://butortarolas.hu/images/og-default.jpg',
+    ogType: 'website',
+    canonicalUrl: 'https://butortarolas.hu/gyik',
+    schema: {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      name: 'Gyakori kérdések – ZEDStore Kft.',
+      url: 'https://butortarolas.hu/gyik',
+    },
+  },
   kapcsolat: {
     title: 'Kapcsolat & Ajánlatkérés | ZEDStore Kft. – Raktározás Budapest',
     description: 'Vedd fel a kapcsolatot a ZEDStore Kft.-vel! Kérj árajánlatot raktározási szolgáltatásunkra. Telefon: +36 70 944 3060. Cím: 1106 Budapest, Porcelán utca 3-9.',

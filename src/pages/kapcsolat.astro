@@ -2,25 +2,103 @@
 import Layout from '../layouts/Layout.astro';
 import { seo } from '../data/seo';
 import { company, team, pricing } from '../data/company';
+
+// web3Forms access key – cseréld ki a saját kulcsodra: https://web3forms.com
+const WEB3FORMS_KEY = 'ILLESZD_IDE_A_WEB3FORMS_API_KULCSOT';
 ---
 
 <Layout seo={seo.kapcsolat}>
 
   <!-- Hero -->
-  <section class="bg-[#1d1d1d] py-16 lg:py-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-2xl">
-        <div class="flex items-center gap-2 text-sm font-semibold mb-4">
-          <a href="/" class="text-gray-400 hover:text-[#d00707]">Főoldal</a>
-          <span class="text-gray-600">/</span>
-          <span class="text-[#d00707]">Ajánlatkérés</span>
+  <section class="bg-[#1d1d1d] pt-16 pb-0 lg:pt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 lg:pb-20">
+      <div class="flex items-center gap-2 text-sm font-semibold mb-8">
+        <a href="/" class="text-gray-400 hover:text-[#d00707] transition-colors">Főoldal</a>
+        <span class="text-gray-600">/</span>
+        <span class="text-[#d00707]">Kapcsolat</span>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-14 items-center">
+        <div>
+          <div class="inline-flex items-center gap-2 bg-[#d00707]/20 text-[#d00707] border border-[#d00707]/30 text-xs font-semibold px-3 py-1.5 rounded-full mb-6 uppercase tracking-wider">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            Vegyük fel a kapcsolatot
+          </div>
+          <h1 class="text-4xl sm:text-5xl font-extrabold text-white leading-tight mb-5">
+            Kapcsolat &<br />
+            <span class="text-[#d00707]">Ajánlatkérés</span>
+          </h1>
+          <p class="text-gray-300 text-lg leading-relaxed mb-8">
+            Töltsd ki az ajánlatkérő űrlapot, vagy hívj minket közvetlenül – munkatársaink <strong class="text-white">24 órán belül visszahívnak</strong> és személyre szabott megoldást ajánlanak.
+          </p>
+          <!-- Trust badges -->
+          <div class="flex flex-wrap gap-4">
+            {[
+              { icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>', text: '16 éve megbízható' },
+              { icon: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>', text: '24 órás visszahívás' },
+              { icon: '<polyline points="20 6 9 17 4 12"/>', text: 'Ingyenes ajánlat' },
+            ].map(b => (
+              <div class="flex items-center gap-2 bg-white/5 border border-white/10 rounded-xl px-4 py-2.5">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#97cc34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 shrink-0" set:html={b.icon} />
+                <span class="text-sm text-gray-300 font-medium">{b.text}</span>
+              </div>
+            ))}
+          </div>
         </div>
-        <h1 class="text-4xl sm:text-5xl font-extrabold text-white mb-4">
-          Kérj <span class="text-[#d00707]">ingyenes ajánlatot</span>
-        </h1>
-        <p class="text-gray-300 text-lg leading-relaxed">
-          Töltsd ki az alábbi néhány adatot, hogy a lehető leggyorsabban meg tudjuk adni a segítséget, amire szükséged van. 24 órán belül visszahívunk!
-        </p>
+
+        <!-- Quick contact cards -->
+        <div class="grid gap-3">
+          {[
+            {
+              icon: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>',
+              label: 'Fő telefonszám',
+              value: company.phone,
+              sub: 'Ügyvezető, ajánlatkérés',
+              href: `tel:${company.phonePrimary}`,
+            },
+            {
+              icon: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>',
+              label: 'Pénzügy / Számlázás',
+              value: company.phoneFinance,
+              sub: company.emailFinance,
+              href: `tel:${company.phoneFinance.replace(/\s/g, '')}`,
+            },
+            {
+              icon: '<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>',
+              label: 'E-mail',
+              value: company.email,
+              sub: 'Válaszidő: 24 órán belül',
+              href: `mailto:${company.email}`,
+            },
+            {
+              icon: '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+              label: 'Cím',
+              value: company.address.full,
+              sub: 'H–P: 08:00–17:00 | Őrzés: 0-24',
+              href: 'https://maps.google.com/?q=1106+Budapest+Porcel%C3%A1n+utca+3-9',
+            },
+          ].map(card => (
+            <a
+              href={card.href}
+              target={card.label === 'Cím' ? '_blank' : undefined}
+              rel={card.label === 'Cím' ? 'noopener noreferrer' : undefined}
+              class="flex items-center gap-4 bg-white/5 border border-white/10 rounded-2xl p-4 hover:bg-white/10 hover:border-[#d00707]/40 transition-all group"
+            >
+              <div class="w-10 h-10 rounded-xl bg-[#d00707]/20 flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#d00707" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" set:html={card.icon} />
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs text-gray-500 mb-0.5">{card.label}</div>
+                <div class="text-white text-sm font-semibold group-hover:text-[#d00707] transition-colors truncate">{card.value}</div>
+                <div class="text-gray-500 text-xs mt-0.5">{card.sub}</div>
+              </div>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-gray-600 group-hover:text-[#d00707] shrink-0 ml-auto transition-colors">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+          ))}
+        </div>
       </div>
     </div>
   </section>
@@ -32,242 +110,504 @@ import { company, team, pricing } from '../data/company';
 
         <!-- Form -->
         <div class="lg:col-span-2">
-          <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-sm">
-            <h2 class="text-2xl font-bold text-[#1d1d1d] mb-2">Ajánlatkérő űrlap</h2>
-            <p class="text-gray-500 text-sm mb-8">A csillaggal (*) jelölt mezők kitöltése kötelező.</p>
+          <div class="bg-white rounded-3xl shadow-sm overflow-hidden">
 
-            <form
-              name="ajanlatkeres"
-              method="POST"
-              data-netlify="true"
-              class="space-y-6"
-              id="contact-form"
-            >
-              <input type="hidden" name="form-name" value="ajanlatkeres" />
+            <!-- Form header -->
+            <div class="bg-[#1d1d1d] px-8 sm:px-10 py-7">
+              <h2 class="text-xl font-bold text-white mb-1">Ajánlatkérő és kapcsolatfelvételi űrlap</h2>
+              <p class="text-gray-400 text-sm">A csillaggal (*) jelölt mezők kitöltése kötelező. Ingyenes, kötelezettségmentes ajánlat.</p>
+            </div>
 
-              <div class="grid sm:grid-cols-2 gap-6">
-                <div>
-                  <label for="name" class="block text-sm font-semibold text-[#1d1d1d] mb-1.5">Teljes név <span class="text-[#d00707]">*</span></label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    required
-                    class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-[#1d1d1d] focus:outline-none focus:border-[#d00707] focus:ring-2 focus:ring-[#d00707]/20 transition-all"
-                    placeholder="Pl. Kovács János"
-                  />
-                </div>
-                <div>
-                  <label for="email" class="block text-sm font-semibold text-[#1d1d1d] mb-1.5">E-mail cím <span class="text-[#d00707]">*</span></label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    required
-                    class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-[#1d1d1d] focus:outline-none focus:border-[#d00707] focus:ring-2 focus:ring-[#d00707]/20 transition-all"
-                    placeholder="pelda@email.com"
-                  />
+            <div class="p-8 sm:p-10">
+
+              <!-- Success state -->
+              <div id="form-success" class="hidden">
+                <div class="flex flex-col items-center justify-center py-16 text-center">
+                  <div class="w-20 h-20 bg-[#97cc34]/15 rounded-full flex items-center justify-center mb-6">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#97cc34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-10 h-10">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                  </div>
+                  <h3 class="text-2xl font-bold text-[#1d1d1d] mb-3">Üzenet sikeresen elküldve!</h3>
+                  <p class="text-gray-500 text-sm leading-relaxed max-w-md mb-8">
+                    Köszönjük megkeresésed! Munkatársaink <strong class="text-[#1d1d1d]">24 órán belül</strong> visszahívnak a megadott telefonszámon, vagy e-mailen válaszolnak.
+                  </p>
+                  <div class="flex flex-col sm:flex-row gap-3">
+                    <a href={`tel:${company.phonePrimary}`} class="inline-flex items-center gap-2 bg-[#d00707] text-white font-semibold px-6 py-3 rounded-xl hover:bg-[#a00505] transition-colors text-sm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                      </svg>
+                      Hívj most
+                    </a>
+                    <button id="reset-form-btn" class="inline-flex items-center gap-2 border border-gray-200 text-gray-600 font-medium px-6 py-3 rounded-xl hover:border-[#d00707] hover:text-[#d00707] transition-colors text-sm">
+                      Új üzenet küldése
+                    </button>
+                  </div>
                 </div>
               </div>
 
-              <div class="grid sm:grid-cols-2 gap-6">
-                <div>
-                  <label for="phone" class="block text-sm font-semibold text-[#1d1d1d] mb-1.5">Telefonszám <span class="text-[#d00707]">*</span></label>
-                  <input
-                    type="tel"
-                    id="phone"
-                    name="phone"
-                    required
-                    class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-[#1d1d1d] focus:outline-none focus:border-[#d00707] focus:ring-2 focus:ring-[#d00707]/20 transition-all"
-                    placeholder="+36 30 123 4567"
-                  />
-                </div>
-                <div>
-                  <label for="start-date" class="block text-sm font-semibold text-[#1d1d1d] mb-1.5">Tárolás kezdete <span class="text-[#d00707]">*</span></label>
-                  <input
-                    type="date"
-                    id="start-date"
-                    name="start-date"
-                    required
-                    class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-[#1d1d1d] focus:outline-none focus:border-[#d00707] focus:ring-2 focus:ring-[#d00707]/20 transition-all"
-                  />
-                </div>
-              </div>
+              <!-- The form -->
+              <form id="contact-form" class="space-y-5">
 
-              <div class="grid sm:grid-cols-2 gap-6">
+                <!-- web3Forms hidden fields -->
+                <input type="hidden" name="access_key" value={WEB3FORMS_KEY} />
+                <input type="hidden" name="subject" value="Új ajánlatkérés – ZEDStore Kft." />
+                <input type="hidden" name="from_name" value="ZEDStore Kapcsolat" />
+                <input type="hidden" name="redirect" value="false" />
+                <!-- Honeypot anti-spam -->
+                <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
+
+                <!-- Inquiry type -->
                 <div>
-                  <label for="area" class="block text-sm font-semibold text-[#1d1d1d] mb-1.5">Területigény (m²)</label>
-                  <input
-                    type="number"
-                    id="area"
-                    name="area"
-                    min="1"
-                    class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-[#1d1d1d] focus:outline-none focus:border-[#d00707] focus:ring-2 focus:ring-[#d00707]/20 transition-all"
-                    placeholder="Pl. 10"
-                  />
-                </div>
-                <div>
-                  <label for="workers" class="block text-sm font-semibold text-[#1d1d1d] mb-1.5">Rakodók száma</label>
-                  <select
-                    id="workers"
-                    name="workers"
-                    class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-[#1d1d1d] focus:outline-none focus:border-[#d00707] focus:ring-2 focus:ring-[#d00707]/20 transition-all bg-white"
+                  <label for="inquiry-type" class="block text-sm font-semibold text-[#1d1d1d] mb-1.5">
+                    Érdeklődés tárgya <span class="text-[#d00707]">*</span>
+                  </label>
+                  <select id="inquiry-type" name="inquiry_type" required
+                    class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-[#1d1d1d] focus:outline-none focus:border-[#d00707] focus:ring-2 focus:ring-[#d00707]/10 transition-all bg-white appearance-none"
+                    style="background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23999' stroke-width='1.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E\"); background-repeat: no-repeat; background-position: right 12px center; background-size: 18px;"
                   >
-                    <option value="">Válassz...</option>
-                    <option value="1">1 rakodó</option>
-                    <option value="2">2 rakodó</option>
-                    <option value="3">3 rakodó</option>
-                    <option value="4">4 rakodó</option>
+                    <option value="">Válassz témát...</option>
+                    <option value="Bútortárolás">Bútortárolás</option>
+                    <option value="Irat raktározás">Irat raktározás</option>
+                    <option value="Gumi és kerék tárolás">Gumi és kerék tárolás</option>
+                    <option value="Irodai / háztartási eszközök">Irodai / háztartási eszközök</option>
+                    <option value="Speciális raktározás">Speciális raktározás</option>
+                    <option value="Kerékpár és sportszer tárolás">Kerékpár és sportszer tárolás</option>
+                    <option value="Átmeneti készlet raktározás">Átmeneti készlet raktározás</option>
+                    <option value="Raklapos tárolás">Raklapos tárolás</option>
+                    <option value="Végrehajtói vagyonmegőrzés">Végrehajtói vagyonmegőrzés</option>
+                    <option value="Felelős őrzői tárolás">Felelős őrzői tárolás</option>
+                    <option value="Raktár bérbeadás">Raktár bérbeadás</option>
+                    <option value="Iroda bérbeadás">Iroda bérbeadás</option>
+                    <option value="Egyéb / Általános kérdés">Egyéb / Általános kérdés</option>
                   </select>
                 </div>
-              </div>
 
-              <div>
-                <label for="items" class="block text-sm font-semibold text-[#1d1d1d] mb-1.5">Tárolandó tárgyak</label>
-                <input
-                  type="text"
-                  id="items"
-                  name="items"
-                  class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-[#1d1d1d] focus:outline-none focus:border-[#d00707] focus:ring-2 focus:ring-[#d00707]/20 transition-all"
-                  placeholder="Pl. bútorok, dobozok, kerékpár..."
-                />
-              </div>
+                <!-- Name + Email -->
+                <div class="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="name" class="block text-sm font-semibold text-[#1d1d1d] mb-1.5">
+                      Teljes név <span class="text-[#d00707]">*</span>
+                    </label>
+                    <input type="text" id="name" name="name" required autocomplete="name"
+                      placeholder="Pl. Kovács János"
+                      class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-[#1d1d1d] placeholder-gray-400 focus:outline-none focus:border-[#d00707] focus:ring-2 focus:ring-[#d00707]/10 transition-all" />
+                  </div>
+                  <div>
+                    <label for="email" class="block text-sm font-semibold text-[#1d1d1d] mb-1.5">
+                      E-mail cím <span class="text-[#d00707]">*</span>
+                    </label>
+                    <input type="email" id="email" name="email" required autocomplete="email"
+                      placeholder="pelda@email.com"
+                      class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-[#1d1d1d] placeholder-gray-400 focus:outline-none focus:border-[#d00707] focus:ring-2 focus:ring-[#d00707]/10 transition-all" />
+                  </div>
+                </div>
 
-              <div class="flex items-center gap-3">
-                <input
-                  type="checkbox"
-                  id="need-car"
-                  name="need-car"
-                  class="w-4 h-4 accent-[#d00707] rounded"
-                />
-                <label for="need-car" class="text-sm text-[#1d1d1d]">Kérek autót a szállításhoz</label>
-              </div>
+                <!-- Phone + Start date -->
+                <div class="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="phone" class="block text-sm font-semibold text-[#1d1d1d] mb-1.5">
+                      Telefonszám <span class="text-[#d00707]">*</span>
+                    </label>
+                    <input type="tel" id="phone" name="phone" required autocomplete="tel"
+                      placeholder="+36 30 123 4567"
+                      class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-[#1d1d1d] placeholder-gray-400 focus:outline-none focus:border-[#d00707] focus:ring-2 focus:ring-[#d00707]/10 transition-all" />
+                  </div>
+                  <div>
+                    <label for="start-date" class="block text-sm font-semibold text-[#1d1d1d] mb-1.5">
+                      Tárolás tervezett kezdete
+                    </label>
+                    <input type="date" id="start-date" name="start_date"
+                      class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-[#1d1d1d] focus:outline-none focus:border-[#d00707] focus:ring-2 focus:ring-[#d00707]/10 transition-all" />
+                  </div>
+                </div>
 
-              <div>
-                <label for="message" class="block text-sm font-semibold text-[#1d1d1d] mb-1.5">Megjegyzés, egyéb kérés</label>
-                <textarea
-                  id="message"
-                  name="message"
-                  rows="4"
-                  class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-[#1d1d1d] focus:outline-none focus:border-[#d00707] focus:ring-2 focus:ring-[#d00707]/20 transition-all resize-none"
-                  placeholder="Írj bármilyen kérdést vagy egyedi igényt..."
-                ></textarea>
-              </div>
+                <!-- Area + Workers -->
+                <div class="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="area" class="block text-sm font-semibold text-[#1d1d1d] mb-1.5">Becsült területigény (m²)</label>
+                    <input type="number" id="area" name="area" min="1" placeholder="Pl. 10"
+                      class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-[#1d1d1d] placeholder-gray-400 focus:outline-none focus:border-[#d00707] focus:ring-2 focus:ring-[#d00707]/10 transition-all" />
+                  </div>
+                  <div>
+                    <label for="workers" class="block text-sm font-semibold text-[#1d1d1d] mb-1.5">Szükséges rakodók száma</label>
+                    <select id="workers" name="workers"
+                      class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-[#1d1d1d] focus:outline-none focus:border-[#d00707] focus:ring-2 focus:ring-[#d00707]/10 transition-all bg-white appearance-none"
+                      style="background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23999' stroke-width='1.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E\"); background-repeat: no-repeat; background-position: right 12px center; background-size: 18px;"
+                    >
+                      <option value="">Válassz...</option>
+                      <option value="Nem kell">Nem kell rakodó</option>
+                      <option value="1 fő">1 rakodó</option>
+                      <option value="2 fő">2 rakodó</option>
+                      <option value="3 fő">3 rakodó</option>
+                      <option value="4+ fő">4 vagy több rakodó</option>
+                    </select>
+                  </div>
+                </div>
 
-              <div class="space-y-3 pt-2">
-                <label class="flex items-start gap-3 cursor-pointer">
-                  <input type="checkbox" name="terms" required class="w-4 h-4 accent-[#d00707] rounded mt-0.5 flex-shrink-0" />
-                  <span class="text-sm text-gray-600">A szállítási feltételeket elolvastam és elfogadom. <span class="text-[#d00707]">*</span></span>
+                <!-- Items -->
+                <div>
+                  <label for="items" class="block text-sm font-semibold text-[#1d1d1d] mb-1.5">Tárolandó tárgyak</label>
+                  <input type="text" id="items" name="items"
+                    placeholder="Pl. háromrészes sarokkanapé, 4 doboz irattár, kerékpár..."
+                    class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-[#1d1d1d] placeholder-gray-400 focus:outline-none focus:border-[#d00707] focus:ring-2 focus:ring-[#d00707]/10 transition-all" />
+                </div>
+
+                <!-- Truck checkbox -->
+                <label class="flex items-center gap-3 cursor-pointer select-none group">
+                  <div class="relative">
+                    <input type="checkbox" id="need-car" name="need_car" value="Igen, szállítást kérek" class="sr-only peer" />
+                    <div class="w-5 h-5 rounded border-2 border-gray-300 peer-checked:bg-[#d00707] peer-checked:border-[#d00707] transition-all flex items-center justify-center">
+                      <svg class="w-3 h-3 text-white hidden peer-checked:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"/>
+                      </svg>
+                    </div>
+                  </div>
+                  <span class="text-sm text-[#1d1d1d] group-hover:text-[#d00707] transition-colors">Szállítást is kérek (teherautó + munkatársak)</span>
                 </label>
-                <label class="flex items-start gap-3 cursor-pointer">
-                  <input type="checkbox" name="privacy" required class="w-4 h-4 accent-[#d00707] rounded mt-0.5 flex-shrink-0" />
-                  <span class="text-sm text-gray-600">Az adatvédelmi tájékoztatót elolvastam és elfogadom. <span class="text-[#d00707]">*</span></span>
-                </label>
-              </div>
 
-              <button
-                type="submit"
-                class="w-full bg-[#d00707] text-white font-bold text-base py-4 rounded-xl hover:bg-[#a00505] transition-colors shadow-lg shadow-red-200 flex items-center justify-center gap-2"
-              >
-                Ajánlatkérés küldése
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
-                  <line x1="22" y1="2" x2="11" y2="13"/>
-                  <polygon points="22 2 15 22 11 13 2 9 22 2"/>
-                </svg>
-              </button>
+                <!-- Message -->
+                <div>
+                  <label for="message" class="block text-sm font-semibold text-[#1d1d1d] mb-1.5">Megjegyzés, egyéb kérés</label>
+                  <textarea id="message" name="message" rows="4"
+                    placeholder="Írj bármilyen kérdést, egyedi igényt vagy egyéb fontos információt..."
+                    class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-[#1d1d1d] placeholder-gray-400 focus:outline-none focus:border-[#d00707] focus:ring-2 focus:ring-[#d00707]/10 transition-all resize-none"></textarea>
+                </div>
 
-              <p class="text-center text-xs text-gray-400">Adataidat bizalmasan kezeljük, harmadik félnek nem adjuk át.</p>
-            </form>
+                <!-- Checkboxes -->
+                <div class="space-y-3 pt-2 border-t border-gray-100">
+                  <label class="flex items-start gap-3 cursor-pointer group">
+                    <input type="checkbox" name="terms" required class="w-4 h-4 mt-0.5 accent-[#d00707] shrink-0" />
+                    <span class="text-sm text-gray-500 group-hover:text-gray-700 transition-colors">
+                      A szállítási feltételeket elolvastam és elfogadom. <span class="text-[#d00707]">*</span>
+                    </span>
+                  </label>
+                  <label class="flex items-start gap-3 cursor-pointer group">
+                    <input type="checkbox" name="privacy" required class="w-4 h-4 mt-0.5 accent-[#d00707] shrink-0" />
+                    <span class="text-sm text-gray-500 group-hover:text-gray-700 transition-colors">
+                      Az <a href="#" class="text-[#d00707] underline hover:no-underline">adatvédelmi tájékoztatót</a> elolvastam és elfogadom. <span class="text-[#d00707]">*</span>
+                    </span>
+                  </label>
+                </div>
+
+                <!-- Error message -->
+                <div id="form-error" class="hidden bg-red-50 border border-red-200 rounded-xl px-5 py-4">
+                  <div class="flex items-center gap-2 text-red-700 text-sm font-semibold mb-1">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
+                      <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>
+                    Hiba az üzenet küldésekor
+                  </div>
+                  <p id="form-error-msg" class="text-red-600 text-sm">Kérjük, hívj minket közvetlenül: {company.phone}</p>
+                </div>
+
+                <!-- Submit -->
+                <button
+                  type="submit"
+                  id="submit-btn"
+                  class="w-full bg-[#d00707] text-white font-bold text-base py-4 rounded-xl hover:bg-[#a00505] active:scale-[0.99] transition-all flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+                >
+                  <span id="btn-label">Ajánlatkérés elküldése</span>
+                  <!-- Send icon (default) -->
+                  <svg id="btn-icon-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
+                    <line x1="22" y1="2" x2="11" y2="13"/>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                  </svg>
+                  <!-- Spinner (loading) -->
+                  <svg id="btn-icon-spin" class="hidden w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 12a9 9 0 1 1-6.219-8.56" stroke-linecap="round"/>
+                  </svg>
+                </button>
+                <p class="text-center text-xs text-gray-400">Adataidat bizalmasan kezeljük, harmadik félnek nem adjuk át.</p>
+              </form>
+            </div>
           </div>
         </div>
 
         <!-- Sidebar -->
-        <div class="space-y-6">
+        <div class="space-y-5">
 
-          <!-- Árazás összefoglaló -->
-          <div class="bg-[#1d1d1d] text-white rounded-3xl p-8">
-            <h3 class="font-bold text-lg mb-1">Árak</h3>
-            <p class="text-gray-400 text-xs mb-5">Csak a ténylegesen elfoglalt területet számoljuk.</p>
-            <div class="space-y-2 mb-5">
+          <!-- Pricing -->
+          <div class="bg-[#1d1d1d] text-white rounded-2xl p-7">
+            <div class="flex items-center gap-2 mb-5">
+              <div class="w-8 h-8 rounded-lg bg-[#d00707]/20 flex items-center justify-center">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#d00707" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
+                  <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                </svg>
+              </div>
+              <h3 class="font-bold text-base">Tájékoztató árak</h3>
+            </div>
+            <p class="text-gray-400 text-xs mb-4">Csak a ténylegesen elfoglalt területet számítjuk.</p>
+            <div class="space-y-2.5 mb-5">
               {pricing.monthly.map(item => (
-                <div class="flex justify-between text-sm">
+                <div class="flex justify-between items-center text-sm bg-white/5 rounded-xl px-4 py-2.5">
                   <span class="text-gray-400">{item.range}</span>
-                  <span class="text-white font-semibold">{item.price}</span>
+                  <span class="text-white font-bold">{item.price}</span>
                 </div>
               ))}
             </div>
-            <div class="border-t border-gray-700 pt-4 space-y-2">
+            <div class="grid grid-cols-2 gap-2 mb-5">
+              <div class="bg-white/5 rounded-xl px-3 py-2.5 text-center">
+                <div class="text-gray-400 text-xs mb-0.5">Heti</div>
+                <div class="text-white text-xs font-bold">{pricing.weekly}</div>
+              </div>
+              <div class="bg-white/5 rounded-xl px-3 py-2.5 text-center">
+                <div class="text-gray-400 text-xs mb-0.5">Napi</div>
+                <div class="text-white text-xs font-bold">{pricing.daily}</div>
+              </div>
+            </div>
+            <div class="border-t border-white/10 pt-4 space-y-2">
+              <p class="text-xs text-gray-500 mb-2">Hosszú távú kedvezmény:</p>
               {pricing.discounts.map(d => (
                 <div class="flex justify-between text-sm">
                   <span class="text-gray-400">{d.period}</span>
-                  <span class="text-[#97cc34] font-bold">{d.discount} kedvezmény</span>
+                  <span class="text-[#97cc34] font-bold">–{d.discount}</span>
                 </div>
               ))}
             </div>
             <p class="text-gray-600 text-xs mt-4">{pricing.vatNote}</p>
           </div>
 
-          <!-- Elérhetőségek -->
-          <div class="bg-white rounded-3xl p-8 shadow-sm">
-            <h3 class="font-bold text-[#1d1d1d] text-lg mb-5">Elérhetőségek</h3>
-            <div class="space-y-4">
-              <a href={`tel:${company.phonePrimary}`} class="flex items-center gap-4 group">
-                <div class="w-10 h-10 bg-[#d00707]/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#d00707" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5">
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
-                  </svg>
+          <!-- Opening hours -->
+          <div class="bg-white rounded-2xl p-7 shadow-sm">
+            <div class="flex items-center gap-2 mb-5">
+              <div class="w-8 h-8 rounded-lg bg-[#d00707]/10 flex items-center justify-center">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#d00707" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
+                  <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                </svg>
+              </div>
+              <h3 class="font-bold text-[#1d1d1d] text-base">Nyitvatartás</h3>
+            </div>
+            <div class="space-y-2.5 text-sm">
+              {[
+                { day: 'Hétfő – Péntek', time: '08:00 – 17:00', open: true },
+                { day: 'Szombat', time: 'Zárva', open: false },
+                { day: 'Vasárnap', time: 'Zárva', open: false },
+              ].map(row => (
+                <div class="flex items-center justify-between">
+                  <span class="text-gray-600">{row.day}</span>
+                  <span class={`font-semibold ${row.open ? 'text-[#1d1d1d]' : 'text-gray-400'}`}>{row.time}</span>
                 </div>
-                <div>
-                  <div class="text-xs text-gray-400">Telefon</div>
-                  <div class="font-semibold text-[#1d1d1d] text-sm group-hover:text-[#d00707] transition-colors">{company.phone}</div>
-                </div>
-              </a>
-              <a href={`mailto:${company.email}`} class="flex items-center gap-4 group">
-                <div class="w-10 h-10 bg-[#d00707]/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#d00707" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5">
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                    <polyline points="22,6 12,13 2,6"/>
-                  </svg>
-                </div>
-                <div>
-                  <div class="text-xs text-gray-400">E-mail</div>
-                  <div class="font-semibold text-[#1d1d1d] text-sm group-hover:text-[#d00707] transition-colors">{company.email}</div>
-                </div>
-              </a>
-              <div class="flex items-start gap-4">
-                <div class="w-10 h-10 bg-[#d00707]/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#d00707" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                    <circle cx="12" cy="10" r="3"/>
-                  </svg>
-                </div>
-                <div>
-                  <div class="text-xs text-gray-400">Cím</div>
-                  <div class="font-semibold text-[#1d1d1d] text-sm">{company.address.full}</div>
+              ))}
+              <div class="border-t border-gray-100 pt-3 mt-3">
+                <div class="flex items-center gap-2">
+                  <div class="w-2 h-2 bg-[#97cc34] rounded-full animate-pulse"></div>
+                  <span class="text-xs text-gray-500">Biztonsági őrzés <strong class="text-[#1d1d1d]">0-24 óra</strong>, minden nap</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Csapat -->
-          <div class="bg-white rounded-3xl p-8 shadow-sm">
-            <h3 class="font-bold text-[#1d1d1d] text-lg mb-5">Munkatársaink</h3>
-            <div class="space-y-5">
-              {team.map(member => (
-                <div class="flex items-start gap-3">
-                  <img
-                    src={member.image}
-                    alt={member.name}
-                    class="w-9 h-9 rounded-full border-2 border-red object-cover shrink-0"
-                  />
-                  <div>
-                    <div class="font-semibold text-[#1d1d1d] text-sm">{member.name}</div>
-                    <div class="text-[#d00707] text-xs">{member.role}</div>
-                    <a href={`tel:${member.phone.replace(/\s/g, '')}`} class="text-gray-500 text-xs hover:text-[#d00707] transition-colors">{member.phone}</a>
-                  </div>
+          <!-- Direct contacts -->
+          <div class="bg-white rounded-2xl p-7 shadow-sm">
+            <h3 class="font-bold text-[#1d1d1d] text-base mb-5">Közvetlen elérhetőségek</h3>
+            <div class="space-y-4">
+              <a href={`tel:${company.phonePrimary}`} class="flex items-center gap-3 group">
+                <div class="w-9 h-9 bg-[#d00707]/10 rounded-xl flex items-center justify-center shrink-0">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#d00707" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                  </svg>
                 </div>
-              ))}
+                <div>
+                  <div class="text-xs text-gray-400">Főszám (ajánlatkérés)</div>
+                  <div class="text-sm font-semibold text-[#1d1d1d] group-hover:text-[#d00707] transition-colors">{company.phone}</div>
+                </div>
+              </a>
+              <a href={`tel:${company.phoneFinance.replace(/\s/g, '')}`} class="flex items-center gap-3 group">
+                <div class="w-9 h-9 bg-[#d00707]/10 rounded-xl flex items-center justify-center shrink-0">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#d00707" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-xs text-gray-400">Pénzügy / Számlázás</div>
+                  <div class="text-sm font-semibold text-[#1d1d1d] group-hover:text-[#d00707] transition-colors">{company.phoneFinance}</div>
+                </div>
+              </a>
+              <a href={`mailto:${company.email}`} class="flex items-center gap-3 group">
+                <div class="w-9 h-9 bg-[#d00707]/10 rounded-xl flex items-center justify-center shrink-0">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#d00707" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-xs text-gray-400">E-mail</div>
+                  <div class="text-sm font-semibold text-[#1d1d1d] group-hover:text-[#d00707] transition-colors break-all">{company.email}</div>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 bg-[#d00707]/10 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#d00707" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-xs text-gray-400">Cím</div>
+                  <div class="text-sm font-semibold text-[#1d1d1d]">{company.address.full}</div>
+                  <div class="text-xs text-gray-400 mt-0.5">{company.address.district}, X. kerület</div>
+                </div>
+              </div>
             </div>
+          </div>
+
+          <!-- Company info -->
+          <div class="bg-[#f3f3f3] border border-gray-200 rounded-2xl p-6">
+            <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">Céginformáció</h4>
+            <div class="space-y-1.5 text-sm">
+              <div class="flex justify-between">
+                <span class="text-gray-400">Cég neve</span>
+                <span class="font-semibold text-[#1d1d1d]">{company.name}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-400">Adószám</span>
+                <span class="font-mono text-[#1d1d1d] text-xs">{company.taxNumber}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-400">Cégjegyzékszám</span>
+                <span class="font-mono text-[#1d1d1d] text-xs">{company.companyRegNumber}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-400">Alapítás éve</span>
+                <span class="font-semibold text-[#1d1d1d]">{company.founded}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- GYIK link -->
+          <a href="/gyik" class="flex items-center gap-3 bg-white border border-gray-200 rounded-2xl p-5 hover:border-[#d00707]/40 hover:shadow-sm transition-all group">
+            <div class="w-10 h-10 rounded-xl bg-[#d00707]/10 flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#d00707" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5">
+                <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+            </div>
+            <div class="flex-1">
+              <div class="text-sm font-bold text-[#1d1d1d] group-hover:text-[#d00707] transition-colors">Gyakori kérdések</div>
+              <div class="text-xs text-gray-400">120+ kérdés és válasz a tárolásról</div>
+            </div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#d00707" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="text-[#d00707] text-sm font-semibold uppercase tracking-wider">Csapatunk</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-[#1d1d1d]">Akik személyesen segítenek</h2>
+        <p class="mt-4 text-gray-500 max-w-xl mx-auto text-sm leading-relaxed">Felkészült, tapasztalt és ügyfélbarát csapat áll rendelkezésedre – bármilyen kérdéssel fordulhatsz hozzánk.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
+        {team.map(member => (
+          <div class="bg-[#f3f3f3] rounded-2xl p-6 flex flex-col items-center text-center">
+            <div class="relative mb-4">
+              <img
+                src={member.image}
+                alt={member.name}
+                class="w-20 h-20 rounded-full border-4 border-white object-cover shadow-md"
+              />
+              <div class="absolute -bottom-1 -right-1 w-6 h-6 bg-[#97cc34] rounded-full border-2 border-white flex items-center justify-center">
+                <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-3 h-3">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </div>
+            </div>
+            <h3 class="font-bold text-[#1d1d1d] text-sm leading-tight mb-0.5">{member.name}</h3>
+            <p class="text-[#d00707] text-xs font-semibold mb-3">{member.role}</p>
+            <p class="text-gray-500 text-xs leading-relaxed mb-4 line-clamp-3">{member.bio}</p>
+            <div class="flex flex-col gap-2 w-full mt-auto">
+              <a href={`tel:${member.phone.replace(/\s/g, '')}`}
+                class="flex items-center justify-center gap-1.5 bg-white border border-gray-200 rounded-xl py-2 text-xs font-semibold text-[#1d1d1d] hover:border-[#d00707] hover:text-[#d00707] transition-colors">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                {member.phone}
+              </a>
+              <a href={`mailto:${member.email}`}
+                class="flex items-center justify-center gap-1.5 bg-white border border-gray-200 rounded-xl py-2 text-xs text-gray-500 hover:border-[#d00707] hover:text-[#d00707] transition-colors truncate px-2">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 shrink-0">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+                </svg>
+                <span class="truncate">{member.email}</span>
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Map -->
+  <section class="bg-[#f3f3f3] pb-16 lg:pb-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white rounded-3xl overflow-hidden shadow-sm">
+        <div class="grid lg:grid-cols-3">
+          <div class="p-8 lg:p-10 flex flex-col justify-center">
+            <span class="text-[#d00707] text-sm font-semibold uppercase tracking-wider mb-3">Megközelítés</span>
+            <h2 class="text-2xl font-bold text-[#1d1d1d] mb-6">Hogyan találsz ránk?</h2>
+            <div class="space-y-4 text-sm text-gray-600 mb-8">
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 bg-[#d00707]/10 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#d00707" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-semibold text-[#1d1d1d]">{company.address.full}</div>
+                  <div class="text-gray-400 text-xs mt-0.5">X. kerület, Kőbánya</div>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 bg-[#d00707]/10 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#d00707" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
+                    <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-semibold text-[#1d1d1d]">Iroda: Hétfő–Péntek 08:00–17:00</div>
+                  <div class="text-gray-400 text-xs mt-0.5">Biztonsági őrzés: 0-24 óra, minden nap</div>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 bg-[#d00707]/10 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#d00707" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
+                    <rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-semibold text-[#1d1d1d]">Tehergépjárművel megközelíthető</div>
+                  <div class="text-gray-400 text-xs mt-0.5">Földszinti, közvetlen behajtás a raktárba</div>
+                </div>
+              </div>
+            </div>
+            <a
+              href="https://maps.google.com/?q=1106+Budapest+Porcel%C3%A1n+utca+3-9"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 bg-[#d00707] text-white font-semibold px-6 py-3 rounded-xl hover:bg-[#a00505] transition-colors text-sm"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+              Megnyitás Google Térképen
+            </a>
+          </div>
+          <div class="lg:col-span-2 min-h-[320px] lg:min-h-0">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2696.8!2d19.1428!3d47.4925!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4741dd1234567890%3A0x1234567890abcdef!2zUG9yY2Vsw6FuIHUuIDMtOSwgQnVkYXBlc3QsIDExMDY!5e0!3m2!1shu!2shu!4v1234567890"
+              width="100%"
+              height="100%"
+              style="border:0; min-height: 320px;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              class="w-full h-full"
+            ></iframe>
           </div>
         </div>
       </div>
@@ -277,28 +617,92 @@ import { company, team, pricing } from '../data/company';
 </Layout>
 
 <script>
-  const form = document.getElementById('contact-form') as HTMLFormElement;
-  if (form) {
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const btn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
-      btn.textContent = 'Küldés...';
-      btn.disabled = true;
-      try {
-        const data = new FormData(form);
-        await fetch('/', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams(data as any).toString(),
-        });
-        btn.textContent = 'Sikeresen elküldve!';
-        btn.classList.remove('bg-[#d00707]', 'hover:bg-[#a00505]');
-        btn.classList.add('bg-[#97cc34]');
-        form.reset();
-      } catch {
-        btn.textContent = 'Hiba történt – kérjük hívj minket!';
-        btn.disabled = false;
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const successBox = document.getElementById('form-success') as HTMLElement | null;
+  const errorBox = document.getElementById('form-error') as HTMLElement | null;
+  const errorMsg = document.getElementById('form-error-msg') as HTMLElement | null;
+  const btn = document.getElementById('submit-btn') as HTMLButtonElement | null;
+  const btnLabel = document.getElementById('btn-label') as HTMLElement | null;
+  const iconSend = document.getElementById('btn-icon-send') as SVGElement | null;
+  const iconSpin = document.getElementById('btn-icon-spin') as SVGElement | null;
+  const resetBtn = document.getElementById('reset-form-btn') as HTMLButtonElement | null;
+
+  // Custom checkbox visual sync
+  document.querySelectorAll<HTMLInputElement>('.sr-only[type="checkbox"]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      const box = cb.nextElementSibling as HTMLElement;
+      const check = box?.querySelector('svg') as SVGElement | null;
+      if (box && check) {
+        if (cb.checked) {
+          box.classList.add('bg-[#d00707]', 'border-[#d00707]');
+          box.classList.remove('border-gray-300');
+          check.classList.remove('hidden');
+        } else {
+          box.classList.remove('bg-[#d00707]', 'border-[#d00707]');
+          box.classList.add('border-gray-300');
+          check.classList.add('hidden');
+        }
       }
     });
+  });
+
+  function setLoading(loading: boolean) {
+    if (!btn || !btnLabel || !iconSend || !iconSpin) return;
+    btn.disabled = loading;
+    if (loading) {
+      btnLabel.textContent = 'Küldés folyamatban...';
+      iconSend.classList.add('hidden');
+      iconSpin.classList.remove('hidden');
+    } else {
+      btnLabel.textContent = 'Ajánlatkérés elküldése';
+      iconSend.classList.remove('hidden');
+      iconSpin.classList.add('hidden');
+    }
   }
+
+  function showError(message?: string) {
+    if (!errorBox) return;
+    if (message && errorMsg) errorMsg.textContent = message;
+    errorBox.classList.remove('hidden');
+    errorBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function hideError() {
+    errorBox?.classList.add('hidden');
+  }
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    hideError();
+    setLoading(true);
+
+    try {
+      const data = new FormData(form);
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: data,
+      });
+      const result = await response.json();
+
+      if (result.success) {
+        form.classList.add('hidden');
+        successBox?.classList.remove('hidden');
+        successBox?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else {
+        showError(result.message || 'Hiba az üzenet küldésekor. Kérjük, hívj minket közvetlenül!');
+        setLoading(false);
+      }
+    } catch {
+      showError('Hálózati hiba. Kérjük ellenőrizd az internetkapcsolatodat, vagy hívj minket!');
+      setLoading(false);
+    }
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    form?.reset();
+    form?.classList.remove('hidden');
+    successBox?.classList.add('hidden');
+    hideError();
+    form?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 </script>

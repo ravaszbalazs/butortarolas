@@ -1,0 +1,165 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { seo } from '../data/seo';
+import { securityFeatures, company } from '../data/company';
+---
+
+<Layout seo={seo.raktar}>
+
+  <!-- Hero -->
+  <section class="bg-[#f3f3f3] py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-2 text-[#d00707] text-sm font-semibold mb-3">
+        <a href="/" class="text-gray-500 hover:text-[#d00707]">Főoldal</a>
+        <span class="text-gray-400">/</span>
+        <span>Raktárunk</span>
+      </div>
+      <div class="max-w-3xl">
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-[#1d1d1d] mb-5">
+          Miért fontos a <span class="text-[#d00707]">raktár</span> az életünkben?
+        </h1>
+        <p class="text-gray-600 text-lg leading-relaxed">
+          A „raktár" szó hallatán sokan csupán egy tárolóhelyre gondolnak – de valójában sokkal többről van szó. Raktárunk biztonságot, rugalmasságot és nyugalmat jelent a változások idején.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fő tartalom -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-start">
+        <div>
+          <h2 class="text-3xl font-bold text-[#1d1d1d] mb-5">A raktár – személyre szabott megoldás mindenkinek</h2>
+          <p class="text-gray-600 leading-relaxed mb-4">
+            Egy raktár nélkülözhetetlen lehet abban, hogy rendet teremtsünk életünkben, főleg akkor, amikor változásokon megyünk keresztül. Legyen szó <strong>költözésről</strong>, otthoni átalakításról, vagy szezonális sporteszközök elhelyezéséről – az általunk biztosított raktárterület rugalmasságot és biztonságot kínál.
+          </p>
+          <p class="text-gray-600 leading-relaxed mb-4">
+            A költözés különösen stresszes időszak lehet. A raktározás igénybevétele segít ezt az átmeneti időszakot gördülékenyebbé tenni. A tárolás ideje alatt biztosított hozzáférés lehetővé teszi, hogy bármikor szükség esetén hozzáférhess tárgyaidhoz.
+          </p>
+          <p class="text-gray-600 leading-relaxed mb-8">
+            Cégünk a legkisebb igénytől a nagyobb négyzetméteres szükségletekig minden ügyfél számára kínál megoldást.
+          </p>
+          <div class="bg-[#d00707] text-white rounded-2xl p-6">
+            <p class="font-bold text-lg mb-1">Raktárunk elhelyezkedése</p>
+            <p class="text-white/80 text-sm mb-4">{company.address.full}</p>
+            <div class="flex items-center gap-2 text-sm text-white/70">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 flex-shrink-0">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              Budapest szívében, tehergépkocsival közvetlenül megközelíthető
+            </div>
+          </div>
+        </div>
+        <div class="space-y-5">
+          {[
+            {
+              icon: `<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>`,
+              title: 'Bútortárolás',
+              desc: 'Különösen hasznos költözéskor, felújításkor vagy hosszabb távollét esetén. Minden bútordarabot gondosan csomagolunk be.',
+            },
+            {
+              icon: `<circle cx="12" cy="12" r="10"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="12" y1="8" x2="12" y2="16"/>`,
+              title: 'Gumi és kerék tárolás',
+              desc: 'Értékes abroncsaid szezonális tárolása megfelelő körülmények között – tisztán, szárazon.',
+            },
+            {
+              icon: `<path d="M14.5 10c-.83 0-1.5-.67-1.5-1.5v-5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5z"/><path d="M20.5 10H19V8.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/><path d="M9.5 14c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5S8 21.33 8 20.5v-5c0-.83.67-1.5 1.5-1.5z"/>`,
+              title: 'Kerékpár és sportszer',
+              desc: 'Szakszerű sportszer tárolás, megóvva értékes eszközeidet, amikor éppen nincsen rájuk szükséged.',
+            },
+            {
+              icon: `<path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/>`,
+              title: 'Irattárolás',
+              desc: 'Archivált dokumentumok, szerződések biztonságos tárolása páramentes, tiszta környezetben.',
+            },
+          ].map(item => (
+            <div class="flex items-start gap-5 bg-[#f3f3f3] rounded-2xl p-6">
+              <div class="w-11 h-11 bg-[#d00707]/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#d00707" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" set:html={item.icon} />
+              </div>
+              <div>
+                <h3 class="font-bold text-[#1d1d1d] text-base mb-1">{item.title}</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">{item.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Biztonság és elérhetőség -->
+  <section class="py-20 bg-[#1d1d1d]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <span class="text-[#d00707] text-sm font-semibold uppercase tracking-wider">Garancia</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-white">Biztonság és elérhetőség – ezt tudjuk garantálni</h2>
+        <p class="mt-4 text-gray-400 max-w-2xl mx-auto">
+          Ez az általunk biztosított raktár szolgáltatás két alappillére. A földszinti elhelyezkedésű, magas belvilágú téglaépületek stabil tárolási környezetet biztosítanak.
+        </p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        {securityFeatures.map(feature => (
+          <div class="bg-white/5 border border-white/10 rounded-xl p-5 flex items-start gap-3">
+            <div class="w-5 h-5 bg-[#d00707]/20 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#d00707" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3 h-3">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <span class="text-gray-300 text-sm">{feature}</span>
+          </div>
+        ))}
+      </div>
+      <div class="mt-10 bg-[#d00707]/10 border border-[#d00707]/30 rounded-2xl p-6 text-center">
+        <p class="text-gray-300 text-sm leading-relaxed max-w-2xl mx-auto">
+          A teljeskörű felelősségvállalás biztosítása céljából <strong class="text-white">nem tárolunk konténer raktárban, szuterén helyiségekben vagy könnyű szerkezetes épületben</strong> – csak téglaépületi, földszinti raktárban.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Irodai és háztartási tárgyak -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12">
+        <div class="bg-[#f3f3f3] rounded-3xl p-10">
+          <div class="w-12 h-12 bg-[#d00707]/10 rounded-2xl flex items-center justify-center mb-6">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#d00707" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+              <line x1="8" y1="21" x2="16" y2="21"/>
+              <line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+          </div>
+          <h2 class="text-2xl font-bold text-[#1d1d1d] mb-4">Irodai és háztartási tárgyak tárolása</h2>
+          <p class="text-gray-600 leading-relaxed mb-4">
+            Nyomtatók, számítógépek, dokumentumok, konyhai eszközök, szezonális dekorációk – ezek a tárgyak különleges figyelmet igényelnek. Biztosítjuk, hogy rendezetten és biztonságban tárolódjanak.
+          </p>
+          <p class="text-gray-600 leading-relaxed">
+            Tárolási megoldásaink lehetővé teszik, hogy a rendelkezésre álló teret a legoptimálisabban használjuk ki, miközben könnyű hozzáférést biztosítunk, amikor szükség van rájuk.
+          </p>
+        </div>
+        <div class="bg-[#1d1d1d] rounded-3xl p-10 text-white">
+          <div class="w-12 h-12 bg-[#d00707]/20 rounded-2xl flex items-center justify-center mb-6">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#d00707" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6">
+              <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/>
+              <polyline points="13 2 13 9 20 9"/>
+            </svg>
+          </div>
+          <h2 class="text-2xl font-bold text-white mb-4">Az irattárolás kiemelt fontossága</h2>
+          <p class="text-gray-400 leading-relaxed mb-4">
+            Az irattárolás különösen fontos vállalkozások számára, ahol az archivált dokumentumok, szerződések és üzleti dokumentáció biztonságos, de könnyen hozzáférhető helyen való elhelyezése kulcsfontosságú.
+          </p>
+          <p class="text-gray-400 leading-relaxed">
+            Raktár megoldásaink nemcsak a fizikai biztonságot garantálják, hanem a dokumentumok állapotának megőrzését is – páramentes, tiszta környezet védi a papírokat a nedvességtől és az egyéb károsodástól.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner title="Szükséged van raktárra?" subtitle="Vedd fel velünk a kapcsolatot és megtaláljuk a számodra legjobb tárolási megoldást!" />
+
+</Layout>

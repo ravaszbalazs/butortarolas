@@ -1,0 +1,372 @@
+---
+import { getAllServices } from '../data/services';
+import Layout from '../layouts/Layout.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import { company, pricing } from '../data/company';
+import type { SeoData } from '../data/seo';
+import { getFaqSectionBySlug } from '../data/faq';
+
+export async function getStaticPaths() {
+  return getAllServices().map(service => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+
+const faqSection = getFaqSectionBySlug(service.slug);
+const faqSections = faqSection ? [faqSection] : [];
+
+const seoData: SeoData = {
+  title: service.seo.title,
+  description: service.seo.description,
+  keywords: service.seo.keywords,
+  ogUrl: `https://butortarolas.hu/${service.slug}`,
+  ogImage: service.heroImage || service.image,
+  ogType: 'website',
+  canonicalUrl: `https://butortarolas.hu/${service.slug}`,
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: service.title,
+    description: service.seo.description,
+    provider: {
+      '@type': 'LocalBusiness',
+      name: 'ZEDStore Kft.',
+      url: 'https://butortarolas.hu',
+      telephone: company.phone,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: company.address.street,
+        addressLocality: company.address.city,
+        postalCode: company.address.zip,
+        addressCountry: 'HU',
+      },
+    },
+    areaServed: { '@type': 'City', name: 'Budapest' },
+  },
+};
+---
+
+<Layout seo={seoData}>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden min-h-120 flex items-center">
+    <!-- Background: kép ha van, különben sötét minta -->
+    {service.heroImage ? (
+      <>
+        <div
+          class="absolute inset-0 bg-cover bg-center"
+          style={`background-image: url('${service.heroImage}')`}
+        />
+        <div class="absolute inset-0 bg-black/75" />
+      </>
+    ) : (
+      <div class="absolute inset-0 bg-black">
+        <div class="absolute inset-0 opacity-5" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');" />
+      </div>
+    )}
+
+    <div class="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+      <a href="/" class="inline-flex items-center gap-1.5 text-gray-400 text-sm mb-6 hover:text-white transition-colors">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        Vissza a főoldalra
+      </a>
+      <div class="inline-flex items-center gap-2 bg-red/20 text-red border border-red/30 text-xs font-semibold px-3 py-1.5 rounded-full mb-6 uppercase tracking-wider">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        ZEDStore – Budapest
+      </div>
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-4 max-w-3xl">
+        {service.title}
+      </h1>
+      <p class="text-red text-xl font-semibold mb-5">{service.tagline}</p>
+      <p class="text-gray-300 text-lg leading-relaxed mb-8 max-w-2xl">
+        {service.heroSubtitle}
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4">
+        <a
+          href="/kapcsolat"
+          class="inline-flex items-center justify-center gap-2 bg-red text-white font-bold text-base px-8 py-4 rounded-xl hover:bg-[#a00505] transition-colors shadow-lg"
+        >
+          Kérj ingyenes ajánlatot
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+        <a
+          href={`tel:${company.phonePrimary}`}
+          class="inline-flex items-center justify-center gap-2 border-2 border-gray-500 text-white font-semibold text-base px-8 py-4 rounded-xl hover:border-gray-300 transition-colors"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          {company.phone}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Intro -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-3 gap-12">
+        <div class="lg:col-span-2">
+          <span class="text-red text-sm font-semibold uppercase tracking-wider">Miről van szó?</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-[#1d1d1d] mb-8">{service.title}</h2>
+          {service.intro.map(paragraph => (
+            <p class="text-gray-600 leading-relaxed mb-5 text-lg">{paragraph}</p>
+          ))}
+        </div>
+        <div class="bg-[#f3f3f3] rounded-2xl p-8 self-start">
+          <h3 class="font-bold text-[#1d1d1d] text-lg mb-6">Gyors elérhetőség</h3>
+          <div class="space-y-4">
+            <a href={`tel:${company.phonePrimary}`} class="flex items-center gap-3 text-red font-semibold hover:underline">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 shrink-0">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              {company.phone}
+            </a>
+            <a href={`mailto:${company.email}`} class="flex items-center gap-3 text-red font-semibold hover:underline break-all">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 shrink-0">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+              </svg>
+              {company.email}
+            </a>
+            <div class="flex items-start gap-3 text-gray-500 text-sm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 shrink-0 mt-0.5">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+              {company.address.full}
+            </div>
+          </div>
+          <a href="/kapcsolat" class="mt-6 block w-full text-center bg-red text-white font-bold py-3 rounded-xl hover:bg-[#a00505] transition-colors">
+            Ajánlatot kérek
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Use Cases: bal = vertikális lista, jobb = 1:1 kép -->
+  <section class="py-20 bg-[#f3f3f3]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+
+        <!-- Bal: élethelyzetek listája -->
+        <div>
+          <span class="text-red text-sm font-semibold uppercase tracking-wider">Mikor van szükséged rá?</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-[#1d1d1d] mb-8">Élethelyzetek, amikor segítünk</h2>
+          <div class="space-y-4">
+            {service.useCases.map(useCase => (
+              <div class="flex items-start gap-4 bg-white rounded-2xl p-5 shadow-sm">
+                <div class="w-9 h-9 rounded-xl bg-red/10 flex items-center justify-center shrink-0">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#d00707" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" set:html={service.icon} />
+                </div>
+                <div>
+                  <h3 class="font-bold text-[#1d1d1d] text-base mb-1">{useCase.title}</h3>
+                  <p class="text-gray-500 text-sm leading-relaxed">{useCase.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Jobb: 1:1 kép -->
+        <div class="aspect-square rounded-3xl overflow-hidden bg-gray-200 shadow-lg">
+          {service.useCasesImage ? (
+            <img
+              src={service.useCasesImage}
+              alt={`${service.shortTitle} – élethelyzetek`}
+              class="w-full h-full object-cover"
+            />
+          ) : (
+            <div class="w-full h-full flex items-center justify-center bg-[#f3f3f3]">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#d00707" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="w-24 h-24 opacity-20" set:html={service.icon} />
+            </div>
+          )}
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <span class="text-red text-sm font-semibold uppercase tracking-wider">Amit kapasz</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-[#1d1d1d]">Miért érdemes nálunk tárolni?</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {service.benefits.map(benefit => (
+          <div class="text-center p-6">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-red/10 flex items-center justify-center mb-5">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#d00707" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" set:html={benefit.icon} />
+            </div>
+            <h3 class="font-bold text-[#1d1d1d] text-base mb-2">{benefit.title}</h3>
+            <p class="text-gray-500 text-sm leading-relaxed">{benefit.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Why ZEDStore -->
+  <section class="py-20 bg-[#1d1d1d]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-start">
+        <div>
+          <span class="text-red text-sm font-semibold uppercase tracking-wider">Miért minket?</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-white mb-4">A ZEDStore különbség</h2>
+          <p class="text-gray-400 text-lg leading-relaxed mb-10">
+            2009 óta ez nem csupán raktározás – ez egy ígéret, hogy értékeidet úgy őrizzük, ahogy a sajátunkat.
+          </p>
+          <div class="space-y-6">
+            {service.whyUs.map(item => (
+              <div class="flex items-start gap-4">
+                <div class="w-8 h-8 rounded-lg bg-red flex items-center justify-center shrink-0 mt-0.5">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-bold text-white text-base mb-1">{item.title}</h3>
+                  <p class="text-gray-400 text-sm leading-relaxed">{item.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="space-y-4">
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-7">
+            <div class="flex items-center gap-4 mb-4">
+              <div class="w-12 h-12 rounded-xl bg-red/20 flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#d00707" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="text-white font-bold">Éjjel-nappali biztonság</div>
+                <div class="text-gray-400 text-sm">0-24 óra, 365 nap</div>
+              </div>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed">Infrasorompók, kamerarendszer, GSM riasztó és személyes őrzés – értékeid soha nincsenek felügyelet nélkül.</p>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-7">
+            <div class="flex items-center gap-4 mb-4">
+              <div class="w-12 h-12 rounded-xl bg-red/20 flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#d00707" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6">
+                  <rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+                </svg>
+              </div>
+              <div>
+                <div class="text-white font-bold">Földszinti, közvetlen hozzáférés</div>
+                <div class="text-gray-400 text-sm">Tehergépjárművel megközelíthető</div>
+              </div>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed">Nincs lift, nincsenek szűk folyosók. Minden raktárunk földszinten van – a be- és kitárolás gyors és egyszerű.</p>
+          </div>
+          <div class="bg-red rounded-2xl p-7">
+            <div class="text-white font-bold text-lg mb-2">Nem tudod, mikor lesz rá szükséged?</div>
+            <p class="text-white/80 text-sm mb-5">Rugalmas feltételeinkkel bármikor módosíthatsz – növelheted vagy csökkentheted a bérelt területet.</p>
+            <a href="/kapcsolat" class="inline-flex items-center gap-2 bg-white text-red font-bold px-5 py-2.5 rounded-xl hover:bg-gray-100 transition-colors text-sm">
+              Kérj személyes ajánlatot
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Teaser -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <span class="text-red text-sm font-semibold uppercase tracking-wider">Áraink</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-[#1d1d1d] mb-4">Átlátható, korrekt díjszabás</h2>
+          <p class="text-gray-600 leading-relaxed mb-6">
+            A ténylegesen elfoglalt terület nagysága alapján számítjuk a díjat – fizetsz csak annyit, amennyit valóban igénybe veszel. Nincsenek rejtett költségek, nincsenek meglepetések.
+          </p>
+          <ul class="space-y-3 mb-8">
+            {[
+              'Rugalmasan változtatható terület',
+              'Havi, heti és napi elszámolás',
+              'Hosszabb tárolásra kedvezmény',
+              'Vagyonbiztosítás beleszámítva',
+            ].map(item => (
+              <li class="flex items-center gap-3 text-gray-600">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#97cc34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 shrink-0">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                {item}
+              </li>
+            ))}
+          </ul>
+          <a href="/kapcsolat" class="inline-flex items-center gap-2 bg-red text-white font-bold px-6 py-3 rounded-xl hover:bg-[#a00505] transition-colors">
+            Kérj pontos árajánlatot
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+        <div class="bg-[#f3f3f3] rounded-2xl p-8">
+          <h3 class="font-bold text-[#1d1d1d] text-xl mb-6">Havi raktározási díjak</h3>
+          <div class="space-y-3 mb-6">
+            {pricing.monthly.map(tier => (
+              <div class="flex items-center justify-between bg-white rounded-xl px-5 py-4">
+                <span class="text-gray-600 text-sm font-medium">{tier.range}</span>
+                <span class="text-red font-bold">{tier.price}</span>
+              </div>
+            ))}
+          </div>
+          <div class="border-t border-gray-200 pt-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-gray-500 text-sm">Heti díj</span>
+              <span class="font-semibold text-[#1d1d1d]">{pricing.weekly}</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-gray-500 text-sm">Napi díj</span>
+              <span class="font-semibold text-[#1d1d1d]">{pricing.daily}</span>
+            </div>
+          </div>
+          <div class="mt-5 bg-[#97cc34]/10 border border-[#97cc34]/30 rounded-xl p-4">
+            <div class="text-[#1d1d1d] font-semibold text-sm mb-2">Hosszú távú kedvezmény</div>
+            <div class="space-y-1">
+              {pricing.discounts.map(d => (
+                <div class="flex items-center justify-between text-sm">
+                  <span class="text-gray-600">{d.period}</span>
+                  <span class="text-[#97cc34] font-bold">-{d.discount} kedvezmény</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <p class="mt-4 text-xs text-gray-400 text-center">{pricing.vatNote}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {faqSections.length > 0 && (
+    <FaqAccordion
+      sections={faqSections}
+      heading={`${service.shortTitle} – leggyakoribb kérdések`}
+      subheading="Összegyűjtöttük a leggyakrabban felmerülő kérdéseket ezzel a szolgáltatással kapcsolatban."
+    />
+  )}
+
+  <CtaBanner
+    title={`Érdekel a ${service.shortTitle}?`}
+    subtitle="Vedd fel velünk a kapcsolatot – személyre szabott ajánlatot készítünk, ingyenesen."
+  />
+
+</Layout>
